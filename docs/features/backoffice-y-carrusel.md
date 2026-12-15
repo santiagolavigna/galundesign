@@ -28,7 +28,7 @@ El diseñador carga trabajos, visuales y clientes sin tocar el código. El formu
 - El link de Instagram es obligatorio en trabajos, visuales y clientes, y tiene que ser `https`.
 - Ocultar (`is_published = 0`) deja el archivo. Borrar saca la fila y el archivo.
 - Trabajos: JPG o WEBP. Story 1080×1920. Feed 1080×1350. Tope 3 MB. Tolerancia de proporción 3 %.
-- Visuales: MP4 H.264, 1920×960, sin pista de audio, tope 40 MB. Portada JPG 1920×960, tope 400 KB, obligatoria.
+- Visuales: MP4 H.264, 1920×960, sin pista de audio, tope 200 MB. Portada JPG 1920×960, tope 400 KB, obligatoria.
 - Clientes: JPG 400×400, tope 200 KB. La URL tiene que ser `https`.
 - El error se muestra al lado del archivo, en español, y no se guarda la fila.
 - Home: `is_published = 1`, orden `sort_order ASC, id DESC`. Sección vacía: no se renderiza.

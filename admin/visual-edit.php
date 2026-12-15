@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (is_array($video) && ($video['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
             $taken = take_video($video);
             if (is_string($taken)) {
-                $error = $taken . ' MP4 H.264, 1920×960, sin audio, hasta 40 MB.';
+                $error = $taken . ' MP4 H.264, 1920×960, sin audio, hasta 200 MB.';
             } else {
                 remove_stored_file($filePath !== '' ? $filePath : null);
                 $filePath = $taken['path'];
@@ -50,7 +50,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $height = $taken['height'];
             }
         } elseif ($row === null) {
-            $error = 'Subí el video. MP4 H.264, 1920×960, sin audio, hasta 40 MB.';
+            $error = 'Subí el video. MP4 H.264, 1920×960, sin audio, hasta 200 MB.';
         }
         if ($error === '' && is_array($poster) && ($poster['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
             $takenPoster = take_image($poster, 'visuals', 400 * 1024, 1920, 960, false, false);
@@ -88,7 +88,7 @@ admin_head($row === null ? 'Nuevo visual' : 'Editar visual');
 <form class="stack" method="post" enctype="multipart/form-data">
     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
     <label>Título <input type="text" name="title" required value="<?= e($values['title']) ?>"></label>
-    <label>Video <span class="hint">MP4 H.264, 1920×960, sin audio, hasta 40 MB. El sitio no lo comprime.</span>
+    <label>Video <span class="hint">MP4 H.264, 1920×960, sin audio, hasta 200 MB. El sitio no lo comprime.</span>
         <input type="file" name="video" accept="video/mp4,.mp4">
     </label>
     <label>Portada <span class="hint">JPG 1920×960, hasta 400 KB.</span>

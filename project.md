@@ -65,7 +65,7 @@ Detalle de columnas: ver sección «Esquema» más abajo. Motor InnoDB, `utf8mb4
 - Los trabajos, los visuales y los clientes los carga el diseñador desde el backoffice. La home muestra solo `is_published = 1`, orden `sort_order ASC, id DESC`.
 - El servidor no comprime ni recorta. Si el archivo no cumple el formato, el formulario lo rechaza y dice ahí mismo qué exportar. El admin sabe convertir.
 - Trabajos: JPG o WEBP. Historia 9:16 (1080×1920). Post de Instagram 4:5 (1080×1350) o cuadrado (1080×1080). Tope 8 MB. Si no coincide, el formulario dice la medida real y no guarda la fila.
-- Visuales: MP4 H.264, 1920×960, sin audio, tope 40 MB. La portada es un JPG 1920×960 aparte, tope 400 KB.
+- Visuales: MP4 H.264, 1920×960, sin audio, tope 200 MB. La portada es un JPG 1920×960 aparte, tope 400 KB.
 - Clientes: JPG cuadrado 400×400, tope 200 KB.
 - Cada trabajo lleva una etiqueta de grupo (Eliastom Kick, Eventos, Historias u otra). Se muestra en la pieza. Hay un solo destacado, fuera del carrusel: al marcar otro, el anterior deja de serlo.
 - El link de Instagram es obligatorio en trabajos, visuales y clientes. Tiene que ser `https`.
@@ -296,7 +296,7 @@ Detalle, esquema y preguntas: `docs/features/catalogo-flyers.md`.
 
 - **Uploads**: ejecución de PHP en `uploads/`, MIME mentido, archivos enormes. Whitelist + MIME + nombre aleatorio + `.htaccess` + límite de tamaño en PHP y en la app.
 - **Catálogo**: el PSD no puede quedar en una URL abierta. El webhook de Mercado Pago tiene que ser idempotente. Un PSD pesado puede recibir el mismo corte 403 que ya se vio en una subida de unos 2 MB; hay que probar un archivo real en el hosting antes de prometer la carga semanal.
-- **Video en hosting compartido**: el tope es 40 MB y el admin lo exporta él. En Hostinger, `upload_max_filesize` y `post_max_size` tienen que estar en 48M o más. No instalar ffmpeg para este flujo.
+- **Video en hosting compartido**: el tope de la aplicación es 200 MB y el admin lo exporta él. En el servidor, `upload_max_filesize` y `post_max_size` están en 2048M. No instalar ffmpeg para este flujo.
 - **XSS**: título, frase y URLs salen con `htmlspecialchars`. Las URLs de redes se aceptan solo si el esquema es `https`.
 - **CSRF y sesión**: todo POST del admin lleva token. Cookie de sesión `HttpOnly`, `SameSite=Lax`, `Secure` en producción.
 - **Fuerza bruta**: tabla `login_attempts`.

@@ -204,8 +204,8 @@ function take_video(array $file): array|string
     if ($problem !== null) {
         return $problem;
     }
-    if (($file['size'] ?? 0) > 40 * 1024 * 1024) {
-        return 'El video supera los 40 MB. Exportalo de nuevo, más liviano.';
+    if (($file['size'] ?? 0) > 200 * 1024 * 1024) {
+        return 'El video supera los 200 MB. Exportalo de nuevo, más liviano.';
     }
     $ext = strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION));
     if ($ext !== 'mp4' || upload_mime((string) $file['tmp_name']) !== 'video/mp4') {
