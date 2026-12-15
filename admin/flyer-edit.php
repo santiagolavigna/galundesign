@@ -125,7 +125,7 @@ admin_head($row === null ? 'Nuevo flyer' : 'Editar flyer');
     <label>Muestra <span class="hint">JPG o WEBP, hasta 8 MB. Se publica con marca de agua. El original no queda en el sitio.</span>
         <input type="file" name="preview" accept=".jpg,.jpeg,.webp,image/jpeg,image/webp">
     </label>
-    <label>PSD <span class="hint">Hasta 40 MB. No se puede abrir por URL.</span>
+    <label>PSD <span class="hint">Hasta 200 MB. No se puede abrir por URL.</span>
         <input type="file" name="source" accept=".psd,application/octet-stream">
     </label>
     <label>Orden <input type="number" name="sort_order" min="0" max="9999" value="<?= e($values['sort_order']) ?>"></label>

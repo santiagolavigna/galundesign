@@ -24,7 +24,7 @@ La idea de «meter Photoshop en la página» es para que alguien que no es dise�
 4. Cuenta: registro, entrada, «Mis compras».
 5. Compra suelta: un flyer por checkout. Sale a Mercado Pago y vuelve. Cuando el pago está acreditado, puede descargar el PSD las veces que quiera.
 6. Membresía: un plan mensual. Mientras el cobro está al día, descarga cualquiera de los publicados, incluidos los que él cargue después. Al caer la membresía, las descargas nuevas se cortan. Lo que ya bajó queda en su máquina.
-7. Admin: listado y alta de flyers. Muestra (JPG o WEBP) y PSD por separado. Publicado sí/no. Orden manual, igual que el resto del sitio. Precio de ese flyer.
+7. Admin: listado y alta de flyers. Muestra (JPG o WEBP, hasta 8 MB) y PSD por separado (hasta 200 MB). Publicado sí/no. Orden manual, igual que el resto del sitio. Precio de ese flyer.
 8. Admin: precio del plan mensual.
 9. Admin, solo lectura: personas registradas y cobros. Nombre, mail, fecha de alta y si la membresía está al día. Cada cobro muestra fecha, persona, si fue un flyer o el mes, el monto y si se acreditó. Arriba, la suma de lo acreditado en el mes. No calcula porcentajes ni reparte la plata.
 

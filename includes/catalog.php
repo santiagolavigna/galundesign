@@ -5,7 +5,7 @@ require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/uploads.php';
 
 const FLYER_PREVIEW_MAX = 8388608;
-const FLYER_SOURCE_MAX = 41943040;
+const FLYER_SOURCE_MAX = 200 * 1024 * 1024;
 
 function money_parse(string $raw, bool $allowZero = false): ?string
 {
@@ -164,7 +164,7 @@ function accept_psd(array $file): ?string
         return $problem;
     }
     if ((int) ($file['size'] ?? 0) > FLYER_SOURCE_MAX) {
-        return 'El PSD supera los 40 MB.';
+        return 'El PSD supera los 200 MB.';
     }
     $ext = strtolower(pathinfo((string) $file['name'], PATHINFO_EXTENSION));
     if ($ext !== 'psd') {

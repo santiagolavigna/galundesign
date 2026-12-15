@@ -282,7 +282,7 @@ Orden: se puede hacer solo, después del módulo 8.
 
 ### 10. Catálogo de flyers
 
-Publicado el 26 nov 2026. Los precios los carga el admin. Faltan las claves de Mercado Pago en el `config.local.php` del servidor (`mp_access_token`, `mp_public_key`, `mp_webhook_secret`). Sin esas claves el botón avisa que el cobro no está conectado.
+Publicado el 26 nov 2026. Los precios los carga el admin. Las claves de Mercado Pago están en el `config.local.php` del servidor y no entran a git. El PSD se acepta hasta 200 MB. PHP del hosting permite más; por encima de 200 MB lo rechaza la aplicación.
 
 La home no cambia de estructura. Se agrega un link del nav a `catalogo.php`. Galun sube, por flyer, una imagen y el PSD. En la página la imagen sale con marca de agua. El PSD no tiene URL pública. El comprador lo usa en sus fiestas y no lo revende como plantilla.
 
