@@ -108,7 +108,7 @@ En móvil el corte es el mismo y el nombre queda legible a 375px.
 
 ## Deploys
 
-- Último deploy: 15 dic 2026, https://galundesign.com. Tope del PSD en 200 MB. Commit `4e727db`.
+- Último deploy: 15 dic 2026, https://galundesign.com. Tope de las visuales en 200 MB. Commit `3a17f2c`.
 - No había base previa, así que no hubo dump que respaldar.
 - PHP de producción: 8.3. `upload_max_filesize` y `post_max_size` ya estaban en 256M.
 - `config.local.php` y `sql/` responden 403. El acceso remoto a la base quedó cerrado después de importar.
