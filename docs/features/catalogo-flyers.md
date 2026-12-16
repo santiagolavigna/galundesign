@@ -21,7 +21,7 @@ La idea de «meter Photoshop en la página» es para que alguien que no es dise�
 1. La home queda igual. En el nav (y en el menú móvil) se suma un link a una página nueva. El nombre visible queda en «Catálogo» hasta que él elija otro.
 2. `catalogo.php`: grilla de flyers publicados. Cada tarjeta es la imagen de muestra, el título y el precio. No es una sección de la home.
 3. Ficha del flyer: muestra grande, precio, «Comprar» y, si la membresía está activa, «Descargar».
-4. Cuenta: registro, entrada, «Mis compras».
+4. Cuenta: registro, enlace por correo para activarla, entrada, «Mis compras». Una IP puede pedir hasta 5 altas o reenvíos por hora.
 5. Compra suelta: un flyer por checkout. Sale a Mercado Pago y vuelve. Cuando el pago está acreditado, puede descargar el PSD las veces que quiera.
 6. Membresía: un plan mensual. Mientras el cobro está al día, descarga cualquiera de los publicados, incluidos los que él cargue después. Al caer la membresía, las descargas nuevas se cortan. Lo que ya bajó queda en su máquina.
 7. Admin: listado y alta de flyers. Muestra (JPG o WEBP, hasta 8 MB) y PSD por separado (hasta 200 MB). Publicado sí/no. Orden manual, igual que el resto del sitio. Precio de ese flyer.

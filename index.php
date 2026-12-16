@@ -17,7 +17,7 @@ $whatsappHref = $home['whatsapp_href'];
     <title><?= e($brand) ?> — Dirección visual</title>
     <meta name="description" content="Galun Design. Dirección visual para artistas. Últimos trabajos, Instagram y WhatsApp.">
     <meta name="theme-color" content="#070708">
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="<?= e(media_src('assets/favicon.png')) ?>" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@600;700&family=Unbounded:wght@700;800&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ $whatsappHref = $home['whatsapp_href'];
                 if (hero) {
                     hero.classList.add('is-open');
                 }
-            }, 4500);
+            }, 5600);
         }
     </script>
 </head>

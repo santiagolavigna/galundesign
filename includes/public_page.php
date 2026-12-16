@@ -14,7 +14,7 @@ function public_head(string $title, int $depth = 0): void
     echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
     echo '<title>' . e($title) . ' — ' . e(brand_name()) . '</title>';
     echo '<meta name="theme-color" content="#070708">';
-    echo '<link rel="icon" href="' . e($up) . 'assets/favicon.svg" type="image/svg+xml">';
+    echo '<link rel="icon" href="' . e($up . media_src('assets/favicon.png')) . '" type="image/png">';
     echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
     echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
     echo '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet">';

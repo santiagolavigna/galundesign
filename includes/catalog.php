@@ -206,8 +206,67 @@ function login_is_blocked(string $ip): bool
     return (int) $count->fetchColumn() >= 5;
 }
 
+function signup_is_blocked(string $ip): bool
+{
+    $count = db()->prepare(
+        'SELECT COUNT(*) FROM signup_attempts WHERE ip = ? AND attempted_at > (NOW() - INTERVAL 1 HOUR)'
+    );
+    $count->execute([$ip]);
+
+    return (int) $count->fetchColumn() >= 5;
+}
+
+function record_signup_attempt(string $ip): void
+{
+    db()->prepare('INSERT INTO signup_attempts (ip, attempted_at) VALUES (?, NOW())')->execute([$ip]);
+}
+
+function buyer_mail_from(): string
+{
+    $from = trim((string) (app_config()['mail_from'] ?? ''));
+    if ($from === '' || filter_var($from, FILTER_VALIDATE_EMAIL) === false) {
+        return 'no-reply@galundesign.com';
+    }
+
+    return $from;
+}
+
+function send_verification_mail(string $email, string $name, string $url): bool
+{
+    $safeName = trim((string) preg_replace('/[\r\n]+/', ' ', $name));
+    $subject = 'Activá tu cuenta de Galun';
+    $body = "Hola {$safeName}\n\n"
+        . "Abrí este enlace para activar la cuenta. Vence en 24 horas.\n\n"
+        . $url . "\n\n"
+        . "Si no creaste la cuenta, ignorá este mensaje.\n";
+    $headers = 'From: Galun Design <' . buyer_mail_from() . ">\r\n"
+        . "Content-Type: text/plain; charset=UTF-8\r\n";
+    $encoded = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+
+    return mail($email, $encoded, $body, $headers);
+}
+
+function issue_buyer_verification(int $buyerId, string $email, string $name): bool
+{
+    $token = bin2hex(random_bytes(32));
+    db()->prepare('DELETE FROM buyer_verifications WHERE buyer_id = ?')->execute([$buyerId]);
+    db()->prepare(
+        'INSERT INTO buyer_verifications (buyer_id, token_hash, expires_at)
+         VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 24 HOUR))'
+    )->execute([$buyerId, hash('sha256', $token)]);
+
+    return send_verification_mail($email, $name, site_url('cuenta/verificar?token=' . $token));
+}
+
 function register_buyer(string $name, string $email, string $password): string
 {
+    $ip = client_ip();
+    if (signup_is_blocked($ip)) {
+        return 'Demasiados intentos. Probá de nuevo en una hora.';
+    }
+    record_signup_attempt($ip);
+    $name = trim((string) preg_replace('/[\r\n\t]+/', ' ', $name));
+    $email = strtolower(trim($email));
     if ($name === '' || mb_strlen($name) > 120) {
         return 'El nombre es obligatorio.';
     }
@@ -217,15 +276,82 @@ function register_buyer(string $name, string $email, string $password): string
     if (strlen($password) < 8) {
         return 'La clave necesita al menos 8 caracteres.';
     }
-    $stmt = db()->prepare('SELECT id FROM buyers WHERE email = ?');
+
+    $stmt = db()->prepare('SELECT id, email_verified_at FROM buyers WHERE email = ?');
     $stmt->execute([$email]);
-    if ($stmt->fetch() !== false) {
-        return 'Ese email ya tiene cuenta.';
+    $existing = $stmt->fetch();
+    if ($existing !== false) {
+        if ($existing['email_verified_at'] !== null) {
+            return 'Ese email ya tiene cuenta.';
+        }
+        if (!issue_buyer_verification((int) $existing['id'], $email, $name)) {
+            return 'No se pudo enviar el correo. Probá de nuevo en unos minutos.';
+        }
+
+        return '';
     }
+
     $insert = db()->prepare('INSERT INTO buyers (email, password_hash, name) VALUES (?, ?, ?)');
     $insert->execute([$email, password_hash($password, PASSWORD_DEFAULT), $name]);
-    session_regenerate_id(true);
-    $_SESSION['buyer_id'] = (int) db()->lastInsertId();
+    $buyerId = (int) db()->lastInsertId();
+    if (!issue_buyer_verification($buyerId, $email, $name)) {
+        db()->prepare('DELETE FROM buyers WHERE id = ? AND email_verified_at IS NULL')->execute([$buyerId]);
+
+        return 'No se pudo enviar el correo. Probá de nuevo en unos minutos.';
+    }
+
+    return '';
+}
+
+function resend_buyer_verification(string $email): string
+{
+    $email = strtolower(trim($email));
+    $ip = client_ip();
+    if (signup_is_blocked($ip)) {
+        return 'Demasiados intentos. Probá de nuevo en una hora.';
+    }
+    record_signup_attempt($ip);
+    if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        return '';
+    }
+    $stmt = db()->prepare('SELECT id, name, email_verified_at FROM buyers WHERE email = ?');
+    $stmt->execute([$email]);
+    $row = $stmt->fetch();
+    if ($row === false || $row['email_verified_at'] !== null) {
+        return '';
+    }
+    if (!issue_buyer_verification((int) $row['id'], $email, (string) $row['name'])) {
+        return 'No se pudo enviar el correo. Probá de nuevo en unos minutos.';
+    }
+
+    return '';
+}
+
+function confirm_buyer_token(string $token): string
+{
+    if (preg_match('/^[a-f0-9]{64}$/', $token) !== 1) {
+        return 'El enlace no sirve. Pedí otro.';
+    }
+    $hash = hash('sha256', $token);
+    $stmt = db()->prepare(
+        'SELECT id, buyer_id FROM buyer_verifications WHERE token_hash = ? AND expires_at > NOW()'
+    );
+    $stmt->execute([$hash]);
+    $row = $stmt->fetch();
+    if ($row === false) {
+        $stale = db()->prepare('SELECT id FROM buyer_verifications WHERE token_hash = ?');
+        $stale->execute([$hash]);
+        if ($stale->fetch() !== false) {
+            db()->prepare('DELETE FROM buyer_verifications WHERE token_hash = ?')->execute([$hash]);
+
+            return 'El enlace venció. Pedí otro.';
+        }
+
+        return 'El enlace no sirve. Pedí otro.';
+    }
+    db()->prepare('UPDATE buyers SET email_verified_at = NOW() WHERE id = ? AND email_verified_at IS NULL')
+        ->execute([(int) $row['buyer_id']]);
+    db()->prepare('DELETE FROM buyer_verifications WHERE buyer_id = ?')->execute([(int) $row['buyer_id']]);
 
     return '';
 }
@@ -236,12 +362,23 @@ function login_buyer(string $email, string $password): string
     if (login_is_blocked($ip)) {
         return 'Demasiados intentos. Probá de nuevo en unos minutos.';
     }
-    $stmt = db()->prepare('SELECT id, password_hash FROM buyers WHERE email = ?');
-    $stmt->execute([$email]);
+    $stmt = db()->prepare('SELECT id, password_hash, email_verified_at, email, name FROM buyers WHERE email = ?');
+    $stmt->execute([strtolower(trim($email))]);
     $row = $stmt->fetch();
     if ($row === false || !password_verify($password, (string) $row['password_hash'])) {
         db()->prepare('INSERT INTO login_attempts (ip, attempted_at) VALUES (?, NOW())')->execute([$ip]);
         return 'Email o clave incorrectos.';
+    }
+    if ($row['email_verified_at'] === null) {
+        if (signup_is_blocked($ip)) {
+            return 'La cuenta no está activada. Demasiados envíos. Probá de nuevo en una hora.';
+        }
+        record_signup_attempt($ip);
+        if (!issue_buyer_verification((int) $row['id'], (string) $row['email'], (string) $row['name'])) {
+            return 'La cuenta no está activada y no se pudo reenviar el correo.';
+        }
+
+        return 'La cuenta no está activada. Te enviamos otro enlace.';
     }
     db()->prepare('DELETE FROM login_attempts WHERE ip = ?')->execute([$ip]);
     session_regenerate_id(true);

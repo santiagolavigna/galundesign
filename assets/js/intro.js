@@ -197,12 +197,13 @@
     introTl
         .fromTo('.intro__media', { scale: 1.08 }, { scale: 1, duration: 0.85, ease: 'power2.out' })
         .fromTo('.intro__slash', { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: 'power2.in' }, '-=0.18')
-        .to('.intro__half--left', { xPercent: -openX, duration: 1.05, ease: 'power4.inOut' })
-        .to('.intro__half--right', { xPercent: openX, duration: 1.05, ease: 'power4.inOut' }, '<')
+        .to('.intro__half--left', { xPercent: -openX, duration: 1.35, ease: 'power3.inOut' })
+        .to('.intro__half--right', { xPercent: openX, duration: 1.35, ease: 'power3.inOut' }, '<')
+        .to('.intro', { autoAlpha: 0, duration: 1.15, ease: 'power2.inOut' }, '<0.25')
         .to('.intro__slash', { autoAlpha: 0, duration: 0.2 }, '-=0.4')
         .to(small, { yPercent: 0, duration: 0.55, stagger: 0.028, ease: 'power3.out' }, '-=0.82')
         .to(big, { yPercent: 0, duration: 0.72, stagger: 0.04, ease: 'power3.out' }, '-=0.42')
         .to('.hero__ig, .hero__down', { autoAlpha: 1, y: 0, duration: 0.4, stagger: 0.06, ease: 'power2.out' }, '-=0.3');
 
-    window.setTimeout(finish, 3800);
+    window.setTimeout(finish, 5200);
 })();

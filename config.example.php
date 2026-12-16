@@ -10,4 +10,5 @@ return [
     'mp_access_token' => '',
     'mp_public_key' => '',
     'mp_webhook_secret' => '',
+    'mail_from' => 'no-reply@galundesign.com',
 ];

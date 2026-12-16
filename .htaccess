@@ -13,13 +13,13 @@ ErrorDocument 500 /assets/error.php
     RewriteRule ^index\.php$ %1/ [R=301,L]
 
     RewriteCond %{ENV:REDIRECT_STATUS} ^$
-    RewriteCond %{REQUEST_URI} ^(/.*)?/(catalogo|flyer|descarga|cuenta/(?:login|registro|compras|logout))\.php$
-    RewriteRule ^(catalogo|flyer|descarga|cuenta/(?:login|registro|compras|logout))\.php$ %1/%2 [R=301,L,NC,QSA]
+    RewriteCond %{REQUEST_URI} ^(/.*)?/(catalogo|flyer|descarga|cuenta/(?:login|registro|compras|logout|verificar))\.php$
+    RewriteRule ^(catalogo|flyer|descarga|cuenta/(?:login|registro|compras|logout|verificar))\.php$ %1/%2 [R=301,L,NC,QSA]
 
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME}.php -f
-    RewriteRule ^(catalogo|flyer|descarga|cuenta/(?:login|registro|compras|logout))/?$ $1.php [L]
+    RewriteRule ^(catalogo|flyer|descarga|cuenta/(?:login|registro|compras|logout|verificar))/?$ $1.php [L]
 
     # Una carpeta sin portada no muestra el sitio ni el listado de archivos.
     RewriteCond %{REQUEST_FILENAME} -d

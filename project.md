@@ -75,7 +75,7 @@ Detalle de columnas: ver sección «Esquema» más abajo. Motor InnoDB, `utf8mb4
 - Cada trabajo es un enlace a su publicación de Instagram. Hoy apuntan al perfil `https://www.instagram.com/galun.psd/` hasta tener la URL de cada post (`instagram.com/p/...`). No se incrusta el widget de Instagram.
 - Trabajos usa los archivos de `assets/assets-web-gd/`: destacado Fuego x Soho; Eliastom Kick (Amor de su cama, Componemos con Lauta, Zaina x Tomhouse); Eventos (Perro Primo, Tomas Marenzana, Frenesi); Historias (Fuego x Soho y Fuego x El Club).
 - Visuales son los mp4 comprimidos en `assets/media/` (Lali DJ, Lali 360, Luciana Idiart, Candu, Lola Bottini). Se reproducen en mute al entrar en pantalla.
-- La portada no usa la foto. El fondo es un degradado blanco y negro hecho en CSS, con grano. El título usa Unbounded, más grande. Al scrollear, «Bienvenido a» y «Galundesign» giran en sentido contrario.
+- La portada no usa la foto. El fondo es `#6A583F`, con viñeta en los bordes y grano. Las visuales tienen las esquinas redondeadas. El título usa Unbounded, más grande. Al scrollear, «Bienvenido a» y «Galundesign» giran en sentido contrario.
 - Clientes se muestran en círculos con la foto de perfil actual, el nombre y el @. Las fotos están en `assets/img/clients/` (150 px, copiadas del perfil público). Si falta el archivo, el círculo muestra las iniciales.
 - No llegó pieza de Perreo Macarena ni de Nicole Fernandez. `TOMI.png` es la misma fecha que el flyer de Tomas Marenzana; en la grilla quedó el flyer.
 - Clientes son siete perfiles de Instagram (Elias Tom, Candu Dominguez, Nicole Fernandez, Lali DJ, Lola Bottini, Frenesi Fiesta, Boveda Fiesta). Cada nombre abre ese perfil.
@@ -255,7 +255,7 @@ Sin base de datos todavía. Sirve para que el diseñador diga si el corte y la g
 
 ### Contacto
 
-- `admin/settings.php` — marca, frase, WhatsApp, mensaje, Instagram. La intro no tiene foto: el fondo sigue siendo el degradado.
+- `admin/settings.php` — marca, frase, WhatsApp, mensaje, Instagram. La intro no tiene foto: el fondo es `#6A583F`.
 
 ### 8. Home viva y carrusel
 
@@ -286,6 +286,8 @@ Publicado el 26 nov 2026. Los precios los carga el admin. Las claves de Mercado 
 
 La home no cambia de estructura. Se agrega un link del nav a `catalogo.php`. Galun sube, por flyer, una imagen y el PSD. En la página la imagen sale con marca de agua. El PSD no tiene URL pública. El comprador lo usa en sus fiestas y no lo revende como plantilla.
 
+La cuenta nueva no entra sola. Llega un enlace a ese correo, vence a las 24 horas y recién ahí se puede iniciar sesión. Las cuentas que ya existían quedan activas. Una misma IP puede pedir hasta 5 altas o reenvíos por hora. El formulario ignora un campo oculto si viene lleno.
+
 Cobro con Mercado Pago, en pesos: Checkout Pro para un flyer, suscripción para el mes. El comprador autoriza el débito una vez en Mercado Pago. Galun no manda un link cada mes y el sitio no guarda la tarjeta. Con la membresía al día se descarga cualquier publicado, también los nuevos. Si el mes no se acredita, ese día se apagan las descargas. El mes ya cobrado dura hasta el día que cubre. El precio de cada flyer y el de la membresía los escribe el admin; la venta guarda el número cobrado. En el mismo panel se consultan los registrados y los cobros, con la suma de lo acreditado en el mes. El sistema no calcula ni descuenta un porcentaje. El token va en `config.local.php`. Un webhook acredita la venta una sola vez. La primera entrega es la descarga del PSD.
 
 No se programa un Photoshop. Adobe no se puede incrustar para un visitante sin cuenta de Adobe. La opción posterior es Photopea, que abre el PSD en el navegador, y solo después de probar un archivo real y de leer sus condiciones. Si no sirve, se venden los PSD igual.
@@ -299,6 +301,6 @@ Detalle, esquema y preguntas: `docs/features/catalogo-flyers.md`.
 - **Video en hosting compartido**: el tope de la aplicación es 200 MB y el admin lo exporta él. En el servidor, `upload_max_filesize` y `post_max_size` están en 2048M. No instalar ffmpeg para este flujo.
 - **XSS**: título, frase y URLs salen con `htmlspecialchars`. Las URLs de redes se aceptan solo si el esquema es `https`.
 - **CSRF y sesión**: todo POST del admin lleva token. Cookie de sesión `HttpOnly`, `SameSite=Lax`, `Secure` en producción.
-- **Fuerza bruta**: tabla `login_attempts`.
+- **Fuerza bruta**: tabla `login_attempts`. Altas y reenvíos de activación: `signup_attempts`, 5 por IP por hora.
 - **Performance de la intro**: una sola imagen de intro optimizada (WebP, ancho máximo ~2000px). Los trabajos below the fold con `loading="lazy"`. GSAP solo para el corte y un reveal corto; animar `transform` y `opacity`.
-- **Accesibilidad**: el corte no puede ser la única forma de ver el nombre. Con reduced-motion la home es usable. Contraste del hueso `#f3efe6` sobre `#070708` supera 4.5:1. El chartreuse no lleva texto chico encima: solo la línea y el botón (texto negro sobre el botón).
+- **Accesibilidad**: el corte no puede ser la única forma de ver el nombre. Con reduced-motion la home es usable. Contraste del hueso `#f3efe6` sobre `#6A583F` supera 4.5:1. El chartreuse no lleva texto chico encima: solo la línea y el botón (texto negro sobre el botón).

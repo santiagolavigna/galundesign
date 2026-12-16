@@ -75,10 +75,31 @@ CREATE TABLE buyers (
   email VARCHAR(190) NOT NULL,
   password_hash VARCHAR(255) NOT NULL,
   name VARCHAR(120) NOT NULL,
+  email_verified_at DATETIME NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (id),
   UNIQUE KEY uq_buyers_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE buyer_verifications (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  buyer_id BIGINT UNSIGNED NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id),
+  UNIQUE KEY uq_buyer_verifications_hash (token_hash),
+  KEY idx_buyer_verifications_buyer (buyer_id),
+  CONSTRAINT fk_buyer_verifications_buyer FOREIGN KEY (buyer_id) REFERENCES buyers (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE signup_attempts (
+  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  ip VARCHAR(45) NOT NULL,
+  attempted_at DATETIME NOT NULL,
+  PRIMARY KEY (id),
+  KEY idx_signup_attempts_ip_time (ip, attempted_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE flyers (
