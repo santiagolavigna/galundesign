@@ -71,11 +71,11 @@ Detalle de columnas: ver sección «Esquema» más abajo. Motor InnoDB, `utf8mb4
 - El link de Instagram es obligatorio en trabajos, visuales y clientes. Tiene que ser `https`.
 - Ocultar no borra. `is_published = 0` saca la pieza de la home y deja el archivo. Borrar elimina la fila y el archivo.
 - Carrusel infinito (centro más grande, scroll a ambos lados) solo cuando la sección tiene piezas de más. Trabajos desde 7, sin contar el destacado. Visuales desde 5. Clientes desde 8, y en círculos iguales, sin agrandar el del centro. Por debajo de eso queda la grilla actual.
-- Contacto público: WhatsApp +54 9 2346 57-1207 (`wa.me/5492346571207`) e Instagram https://www.instagram.com/galun.psd/
+- Contacto público: WhatsApp +54 9 2346 57-1207 (`wa.me/5492346571207`) e Instagram https://www.instagram.com/galun.psd/. El mismo WhatsApp queda como botón redondo fijo en la home y en las páginas públicas.
 - Cada trabajo es un enlace a su publicación de Instagram. Hoy apuntan al perfil `https://www.instagram.com/galun.psd/` hasta tener la URL de cada post (`instagram.com/p/...`). No se incrusta el widget de Instagram.
 - Trabajos usa los archivos de `assets/assets-web-gd/`: destacado Fuego x Soho; Eliastom Kick (Amor de su cama, Componemos con Lauta, Zaina x Tomhouse); Eventos (Perro Primo, Tomas Marenzana, Frenesi); Historias (Fuego x Soho y Fuego x El Club).
 - Visuales son los mp4 comprimidos en `assets/media/` (Lali DJ, Lali 360, Luciana Idiart, Candu, Lola Bottini). Se reproducen en mute al entrar en pantalla.
-- La portada no usa la foto. El fondo es `#6A583F`, con viñeta en los bordes y grano. Las visuales tienen las esquinas redondeadas. El título usa Unbounded, más grande. Al scrollear, «Bienvenido a» y «Galundesign» giran en sentido contrario.
+- La portada no usa la foto. El fondo es `#6A583F`, con viñeta en los bordes y grano. Las visuales tienen las esquinas redondeadas. El mismo fondo sigue en el catálogo, la ficha, las cuentas y la página de error. El título usa Unbounded, más grande. Al scrollear, «Bienvenido a» y «Galundesign» giran en sentido contrario.
 - Clientes se muestran en círculos con la foto de perfil actual, el nombre y el @. Las fotos están en `assets/img/clients/` (150 px, copiadas del perfil público). Si falta el archivo, el círculo muestra las iniciales.
 - No llegó pieza de Perreo Macarena ni de Nicole Fernandez. `TOMI.png` es la misma fecha que el flyer de Tomas Marenzana; en la grilla quedó el flyer.
 - Clientes son siete perfiles de Instagram (Elias Tom, Candu Dominguez, Nicole Fernandez, Lali DJ, Lola Bottini, Frenesi Fiesta, Boveda Fiesta). Cada nombre abre ese perfil.

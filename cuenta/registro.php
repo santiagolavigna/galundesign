@@ -52,6 +52,7 @@ if ($sent) {
 <form class="stack account" method="post">
     <input type="hidden" name="csrf" value="<?= e(csrf_token()) ?>">
     <input type="hidden" name="next" value="<?= e($next) ?>">
+    <h1 class="account__title">Crear cuenta</h1>
     <div class="account__trap" aria-hidden="true">
         <label>Fax <input type="text" name="fax_number" tabindex="-1" autocomplete="off" value=""></label>
     </div>

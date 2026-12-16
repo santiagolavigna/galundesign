@@ -46,7 +46,9 @@ $label = $failedSave ? 'Volver al panel' : 'Volver al inicio';
             min-height: 100vh;
             display: grid;
             place-items: center;
-            background: #070708;
+            background:
+                radial-gradient(ellipse 130% 110% at 50% 42%, transparent 58%, rgb(28 18 8 / 34%) 100%),
+                #6A583F;
             color: #f3efe6;
             font-family: Manrope, sans-serif;
             text-align: center;
@@ -59,7 +61,7 @@ $label = $failedSave ? 'Volver al panel' : 'Volver al inicio';
             letter-spacing: -0.05em;
             text-transform: uppercase;
         }
-        p { margin: 0 0 28px; color: #9a958c; }
+        p { margin: 0 0 28px; color: #E4D5C4; }
         a {
             display: inline-flex;
             align-items: center;

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/catalog.php';
+require_once __DIR__ . '/home.php';
 
 function public_head(string $title, int $depth = 0): void
 {
@@ -13,7 +14,7 @@ function public_head(string $title, int $depth = 0): void
     echo '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">';
     echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
     echo '<title>' . e($title) . ' — ' . e(brand_name()) . '</title>';
-    echo '<meta name="theme-color" content="#070708">';
+    echo '<meta name="theme-color" content="#6A583F">';
     echo '<link rel="icon" href="' . e($up . media_src('assets/favicon.png')) . '" type="image/png">';
     echo '<link rel="preconnect" href="https://fonts.googleapis.com">';
     echo '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>';
@@ -23,7 +24,7 @@ function public_head(string $title, int $depth = 0): void
     echo '</head><body class="catalog-body">';
     echo '<header class="site-header is-scrolled"><a class="logo" href="' . e($home) . '">' . e(brand_name()) . '</a>';
     echo '<div class="site-tools">';
-    if (!$buyer) {
+    if (!$buyer && $here !== 'login.php') {
         echo '<a class="enter-link" href="' . e($account) . 'login">Iniciar sesión</a>';
     }
     echo '<button class="nav-toggle" type="button" aria-expanded="false">Menú</button>';
@@ -41,7 +42,9 @@ function public_head(string $title, int $depth = 0): void
 
 function public_foot(): void
 {
-    echo '</main></body></html>';
+    echo '</main>';
+    whatsapp_float();
+    echo '</body></html>';
 }
 
 function public_note(string $message, bool $bad = false): void

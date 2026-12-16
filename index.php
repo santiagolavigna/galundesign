@@ -16,7 +16,7 @@ $whatsappHref = $home['whatsapp_href'];
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= e($brand) ?> — Dirección visual</title>
     <meta name="description" content="Galun Design. Dirección visual para artistas. Últimos trabajos, Instagram y WhatsApp.">
-    <meta name="theme-color" content="#070708">
+    <meta name="theme-color" content="#6A583F">
     <link rel="icon" href="<?= e(media_src('assets/favicon.png')) ?>" type="image/png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -275,9 +275,7 @@ $whatsappHref = $home['whatsapp_href'];
         <p class="site-credit">Desarrollado por <a href="https://www.lavigna360.com" target="_blank" rel="noopener noreferrer">www.lavigna<span>360</span>.com</a></p>
     </footer>
 
-    <?php if ($whatsappHref !== ''): ?>
-    <a class="dock" href="<?= e($whatsappHref) ?>" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-    <?php endif; ?>
+    <?php whatsapp_float($whatsappHref); ?>
 
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" defer></script>

@@ -787,38 +787,78 @@ html.is-reveal.is-playing .hero__down { visibility: visible; }
 
 .site-footer .site-credit {
     margin-top: 8px;
-    color: #5e5b56;
+    color: var(--color-muted);
     font-size: 11px;
     font-weight: 400;
     letter-spacing: 0.02em;
     text-transform: none;
 }
 
-.site-credit a { color: #9aa8bd; }
-.site-credit a span { color: #67e8f9; }
-.site-credit a:hover { color: #c5d0de; }
-.site-credit a:hover span { color: #67e8f9; }
+.site-credit a { color: var(--color-text); }
+.site-credit a span { color: var(--color-accent); }
+.site-credit a:hover,
+.site-credit a:hover span { color: var(--color-accent); }
 
-.dock {
+.wa-float {
     position: fixed;
-    right: 12px;
-    bottom: 12px;
-    left: 12px;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
     z-index: 30;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-height: 52px;
-    background: var(--color-accent);
-    color: var(--color-accent-ink);
-    font-family: var(--font-display);
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #25D366;
+    color: #06301A;
+    box-shadow: 0 8px 24px rgb(37 211 102 / 42%);
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    animation: wa-bob 3s ease-in-out infinite;
 }
 
-.dock:hover { filter: brightness(1.05); }
+.wa-float::before,
+.wa-float::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50%;
+    background: #25D366;
+    opacity: 0.4;
+    pointer-events: none;
+    animation: wa-pulse 2.4s ease-out infinite;
+}
+
+.wa-float::after { animation-delay: 1.2s; }
+
+.wa-float:hover,
+.wa-float:focus-visible {
+    color: #06301A;
+    background: #1ebe5d;
+    transform: scale(1.08);
+    animation: none;
+    box-shadow: 0 10px 28px rgb(37 211 102 / 55%);
+}
+
+.wa-float:hover::before,
+.wa-float:hover::after,
+.wa-float:focus-visible::before,
+.wa-float:focus-visible::after { animation: none; opacity: 0; }
+
+.wa-float__icon { width: 30px; height: 30px; }
+
+html.is-reveal .wa-float { visibility: hidden; }
+
+@keyframes wa-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes wa-pulse {
+    0% { transform: scale(1); opacity: 0.42; }
+    100% { transform: scale(1.75); opacity: 0; }
+}
 
 @media (min-width: 800px) {
     .folio__head {
@@ -861,8 +901,6 @@ html.is-reveal.is-playing .hero__down { visibility: visible; }
         gap: 22px 16px;
     }
 
-    .dock { display: none; }
-
     @media (min-width: 1100px) {
         .client-list { grid-template-columns: repeat(7, 1fr); }
 
@@ -887,8 +925,7 @@ html.is-reveal.is-playing .hero__down { visibility: visible; }
 }
 
 @media (max-width: 799px) {
-    .hero__down { bottom: 112px; }
-    .site-footer { padding-bottom: 96px; }
+    .site-footer { padding-bottom: 88px; }
 
     #trabajos .feature__frame { width: min(100%, 250px); }
 
@@ -904,12 +941,28 @@ html.is-reveal.is-playing .hero__down { visibility: visible; }
     .hero__grain,
     .intro { display: none; }
 
+    .wa-float,
+    .wa-float::before,
+    .wa-float::after { animation: none; }
+
     .piece__pan img,
     .piece__video,
     .site-header { transition: none; }
 }
 
 .catalog-body { padding-top: var(--header-h); }
+
+.catalog:has(.account) {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    min-height: calc(100dvh - var(--header-h));
+    padding-top: 48px;
+}
+
+.catalog:has(.account) .catalog__note,
+.catalog:has(.account) .account,
+.catalog:has(.account) .account + p { width: min(28rem, 100%); }
 
 .catalog {
     width: min(1120px, calc(100% - (var(--pad) * 2)));
@@ -936,7 +989,8 @@ html.is-reveal.is-playing .hero__down { visibility: visible; }
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    background: var(--color-surface);
+    border-radius: 16px;
+    background: #3d3226;
 }
 
 .catalog__card span { font-weight: 600; }
@@ -949,7 +1003,8 @@ html.is-reveal.is-playing .hero__down { visibility: visible; }
 .catalog__note {
     padding: 12px 14px;
     border-left: 3px solid var(--color-accent);
-    background: var(--color-surface);
+    border-radius: 12px;
+    background: #564733;
 }
 
 .catalog__note--bad { border-left-color: #ff5a36; }
@@ -961,7 +1016,8 @@ html.is-reveal.is-playing .hero__down { visibility: visible; }
 
 .flyer img {
     width: 100%;
-    background: var(--color-surface);
+    border-radius: 16px;
+    background: #3d3226;
 }
 
 .flyer h1 {
@@ -1004,14 +1060,40 @@ html.is-reveal.is-playing .hero__down { visibility: visible; }
 .account,
 .flyer .stack { display: grid; gap: 14px; max-width: 28rem; }
 
+.account {
+    padding: 28px 22px 22px;
+    border: 1px solid rgb(243 239 230 / 16%);
+    border-radius: 16px;
+    background: #564733;
+}
+
+.account .btn,
+.account button { width: 100%; }
+
+.catalog .account + p {
+    max-width: 28rem;
+    margin: 16px 0 0;
+    padding: 0 22px;
+    color: var(--color-muted);
+}
+
+.catalog .account + p a {
+    color: var(--color-text);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
 .account input,
-.flyer input {
+.flyer input,
+.flyer textarea {
     width: 100%;
     min-height: 44px;
     margin-top: 6px;
     padding: 0 12px;
-    border: 1px solid var(--color-line);
-    background: var(--color-surface);
+    border: 1px solid rgb(243 239 230 / 28%);
+    border-radius: 10px;
+    background: rgb(28 22 14 / 35%);
     color: var(--color-text);
 }
 
@@ -1063,8 +1145,9 @@ html.is-reveal.is-playing .hero__down { visibility: visible; }
     width: min(26rem, calc(100% - 32px));
     margin: auto;
     padding: 28px 22px 18px;
-    border: 1px solid var(--color-line);
-    background: rgb(18 18 20 / 88%);
+    border: 1px solid rgb(243 239 230 / 16%);
+    border-radius: 16px;
+    background: #564733;
     color: var(--color-text);
 }
 
